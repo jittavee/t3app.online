@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ทดสอบอัปโหลดไฟล์ (ฟรี)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f8fafc;
+      display: flex; justify-content: center; align-items: center;
+      min-height: 100vh; padding: 20px;
+    }
+    .card {
+      background: white; padding: 2rem; border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08); max-width: 450px; width: 100%;
+    }
+    h1 { margin: 0 0 0.5rem; font-size: 1.5rem; color: #0f172a; }
+    p { color: #64748b; margin-bottom: 1.5rem; font-size: 0.9rem; }
+    label { display: block; font-weight: 500; margin-bottom: 0.4rem; color: #334155; }
+    input {
+      width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1;
+      border-radius: 8px; margin-bottom: 1rem; box-sizing: border-box;
+    }
+    input:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,0.1); }
+    button {
+      width: 100%; padding: 0.85rem; background: #2563eb; color: white;
+      border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 1rem;
+    }
+    button:hover { background: #1d4ed8; }
+    .note {
+      margin-top: 1rem; padding: 0.75rem; background: #eff6ff;
+      border-radius: 8px; font-size: 0.8rem; color: #1e40af; line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>📎 ทดสอบอัปโหลดไฟล์</h1>
+    <p>ระบบ FormSubmit.co (ฟรี + รองรับไฟล์)</p>
+
+    <!-- 🔑 เปลี่ยนอีเมลด้านล่างเป็นอีเมลของคุณ -->
+    <form action="https://formsubmit.co/jsshopthai@gmail.com" method="POST" enctype="multipart/form-data">
+      
+      <!-- ป้องกัน Spam (ซ่อนไว้) -->
+      <input type="text" name="_honey" style="display:none">
+      <!-- ปิด Captcha เพื่อทดสอบง่าย (เปิดกลับได้ทีหลัง) -->
+      <input type="hidden" name="_captcha" value="false">
+      <!-- หน้าขอบคุณหลังส่งสำเร็จ -->
+      <input type="hidden" name="_next" value="https://httpbin.org/post">
+
+      <label>📧 อีเมลของคุณ</label>
+      <input type="email" name="email" placeholder="jsshopthai@gmail.com" required>
+
+      <label>📝 หมายเหตุ/ชื่อผู้โอน</label>
+      <input type="text" name="name" placeholder="ทดสอบระบบ" required>
+
+      <label>📄 ไฟล์สลิป/เอกสาร</label>
+      <input type="file" name="attachment" accept="image/*,.pdf" required>
+
+      <button type="submit">🚀 ส่งข้อมูลทดสอบ</button>
+    </form>
+
+    <div class="note">
+      ⚠️ <b>สำคัญมาก:</b> หลังกดส่งครั้งแรก ให้เข้าไปเช็คอีเมล (รวม Spam) เพื่อ <b>กดปุ่ม Confirm</b> ยืนยันระบบก่อน หลังจากนั้นการส่งครั้งถัดไปจะทำงานทันที
+    </div>
+  </div>
+</body>
+</html>
